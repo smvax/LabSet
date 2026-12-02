@@ -52,8 +52,12 @@ inline size_t Set::max_power() const noexcept {
     return _bitfield.get_length();
 }
 inline bool Set::get_element(int elem) const {
-  return _bitfield.get_bit(static_cast<size_t>(elem - 1));
-  // Throws in get_bit when elem is wrong
+  try {
+    return _bitfield.get_bit(static_cast<size_t>(elem - 1));
+    // Throws in get_bit when elem is wrong
+  } catch (...) {
+    throw std::out_of_range("ERROR: Element out of range!");
+  }
 }
 
 inline void Set::insert(int elem) {
